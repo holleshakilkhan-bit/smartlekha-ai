@@ -18,7 +18,14 @@ export async function POST(req: NextRequest) {
   if (action === 'approve') {
     const expires = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString();
     await admin.from('profiles').update({ plan: payment.plan, plan_expires_at: expires }).eq('id', payment.user_id);
+    await admin.from('invoices').insert({ user_id: payment.user_id, payment_request_id: payment.id,
+      invoice_no: `SL-${Date.now()}`, plan: payment.plan, amount_bdt: payment.amount_bdt });
+    await admin.from('notifications').insert({ user_id: payment.user_id,
+      title: '✅ Payment approved', body: `আপনার ${payment.plan} প্ল্যান চালু হয়েছে (৩০ দিন)। Invoice তৈরি হয়েছে।` });
   }
   await admin.from('payment_requests').update({ status: action === 'approve' ? 'approved' : 'rejected' }).eq('id', requestId);
+  if (action === 'reject')
+    await admin.from('notifications').insert({ user_id: payment.user_id,
+      title: '❌ Payment not verified', body: 'আপনার পেমেন্ট যাচাই করা যায়নি। সঠিক TrxID দিয়ে আবার চেষ্টা করুন।' });
   return NextResponse.json({ ok: true });
 }
