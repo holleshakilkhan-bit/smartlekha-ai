@@ -41,14 +41,22 @@ export async function POST(req: NextRequest) {
   // --- Gemini (server-side only; key never reaches the browser) ---
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return NextResponse.json({ error: 'AI is not configured yet (GEMINI_API_KEY missing on server).' }, { status: 503 });
-  const model = process.env.GEMINI_MODEL ?? 'gemini-2.0-flash';
   const prompt = `${toolDef.system}\nLanguage: ${lang === 'en' ? 'English' : 'Bengali (বাংলা)'}.\n\nUser input:\n${input}`;
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-  });
-  if (!res.ok) return NextResponse.json({ error: 'AI service error. Try again later.' }, { status: 502 });
+  // Try configured model first, then fallbacks with free-tier quota.
+  // (gemini-2.0-flash has 0 quota for new keys -> 404; audit 2026-12-17)
+  const models = [...new Set([process.env.GEMINI_MODEL, 'gemini-2.5-flash-lite', 'gemini-3.1-flash-lite'].filter(Boolean))] as string[];
+  let res: Response | null = null;
+  for (const model of models) {
+    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+    });
+    if (res.ok) break;
+    console.error('Gemini error', model, res.status, (await res.clone().text()).slice(0, 300));
+    if (res.status !== 404 && res.status !== 429) break;
+  }
+  if (!res?.ok) return NextResponse.json({ error: 'AI service error. Try again later.' }, { status: 502 });
   const data = await res.json();
   const output: string = data?.candidates?.[0]?.content?.parts?.map((p: any) => p.text).join('') ?? '';
   if (!output) return NextResponse.json({ error: 'AI returned an empty response.' }, { status: 502 });
