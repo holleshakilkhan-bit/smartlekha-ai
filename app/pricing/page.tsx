@@ -24,7 +24,7 @@ export default function Pricing() {
       <h1 className="text-3xl font-extrabold text-center mb-6">💎 Pricing মূল্য তালিকা</h1>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         {(Object.entries(PLANS) as [string, typeof PLANS.basic][]).map(([key, p]) => (
-          <div key={key} className={`card p-6 text-center ${plan === key ? 'ring-2 ring-violet-500' : ''}`}>
+          <div key={key} className={`card p-6 text-center ${plan === key ? 'ring-2 ring-emerald-400' : ''}`}>
             <div className="font-bold">{p.name}</div>
             <div className="text-3xl font-extrabold my-2">৳{p.priceBdt}</div>
             <p className="text-sm text-slate-500">{p.generations} generations / {p.period}</p>
@@ -38,7 +38,7 @@ export default function Pricing() {
           Send <b>৳{PLANS[plan].priceBdt}</b> ({PLANS[plan].name}) to{' '}
           {method === 'bkash' ? (bkash ? `bKash ${bkash}` : 'bKash number not configured yet')
                               : (nagad ? `Nagad ${nagad}` : 'Nagad number not configured yet')},
-          then submit the TrxID below. Admin verifies manually — no automatic activation.
+          then submit the TrxID below. Admin verifies manually — no automatic activation. ⏳ Processing time: usually within 1–12 hours (সাধারণত ১–১২ ঘণ্টার মধ্যে যাচাই করে প্ল্যান চালু করা হয়). Status দেখতে Dashboard দেখুন।
         </p>
         <div className="flex gap-2">
           {(['bkash', 'nagad'] as const).map(m => (
