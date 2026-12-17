@@ -114,3 +114,17 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 Made with ❤️ in Jessore, Bangladesh 🇧🇩
 
 </div>
+
+## 🚀 Live Demo
+
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_the_Live_Site-2ea44f?style=for-the-badge)](https://smartlekha-ai.vercel.app)
+
+**👉 [Open the live demo: smartlekha-ai.vercel.app](https://smartlekha-ai.vercel.app)**
+
+## 📸 Screenshot
+
+[![SmartLekha AI live site screenshot](https://api.microlink.io/?url=https%3A%2F%2Fsmartlekha-ai.vercel.app&screenshot=true&meta=false&embed=screenshot.url)](https://smartlekha-ai.vercel.app)
+
+*Live screenshot of [smartlekha-ai.vercel.app](https://smartlekha-ai.vercel.app) — click the image to open the live demo.*
+
