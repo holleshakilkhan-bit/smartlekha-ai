@@ -1,0 +1,153 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Code testing
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies (if any)
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --ignore-scripts
+          elif [ -f package.json ]; then
+            npm install --ignore-scripts --no-audit --no-fund
+          else
+            echo "No package.json found; skipping dependency install."
+          fi
+      - name: Run tests with node --test (if tests exist)
+        run: |
+          if [ -d tests ]; then
+            files=$(find tests -type f \( -name '*.test.js' -o -name '*.test.mjs' -o -name '*.test.cjs' \) | sort)
+            if [ -n "$files" ]; then
+              echo "Running tests: $files"
+              node --test $files
+            else
+              echo "Tests directory exists but no *.test.* files found; skipping."
+            fi
+          else
+            echo "No tests directory found; skipping tests."
+          fi
+
+  quality:
+    name: Code quality check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies (if any)
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --ignore-scripts
+          elif [ -f package.json ]; then
+            npm install --ignore-scripts --no-audit --no-fund
+          else
+            echo "No package.json found; skipping dependency install."
+          fi
+      - name: Check README and no committed secrets files
+        run: |
+          test -f README.md || { echo "README.md is missing"; exit 1; }
+          if git ls-files | grep -E '(^|/)\.env(\.local)?$'; then
+            echo "A .env file is committed; remove it and rotate any exposed secrets."
+            exit 1
+          fi
+          echo "README present and no .env file committed."
+      - name: Validate JSON files
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          bad = []
+          for p in pathlib.Path('.').rglob('*.json'):
+              if 'node_modules' in p.parts or '.git' in p.parts or p.name == 'package-lock.json':
+                  continue
+              try:
+                  json.loads(p.read_text(encoding='utf-8'))
+              except Exception as e:
+                  bad.append(f"{p}: {e}")
+          if bad:
+              print("\n".join(bad))
+              sys.exit(1)
+          print("All JSON files are valid.")
+          PY
+      - name: Check JavaScript syntax (tests and root scripts)
+        run: |
+          files=$(find tests -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) 2>/dev/null; ls *.js *.mjs *.cjs 2>/dev/null || true)
+          if [ -z "$files" ]; then
+            echo "No plain JavaScript files to syntax-check."
+          fi
+          for f in $files; do
+            echo "Checking $f"
+            node --check "$f" || node --input-type=module --check < "$f"
+          done
+      - name: Run lint script (if defined)
+        run: |
+          if [ -f package.json ] && node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.lint ? 0 : 1)"; then
+            npm run lint
+          else
+            echo "No lint script defined; skipping lint."
+          fi
+
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Review dependencies
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+
+  security-audit:
+    name: Dependency security audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies (if any)
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --ignore-scripts
+          elif [ -f package.json ]; then
+            npm install --ignore-scripts --no-audit --no-fund
+          else
+            echo "No package.json found; skipping dependency install."
+          fi
+      - name: Run npm audit (report only)
+        continue-on-error: true
+        run: |
+          if [ -f package.json ]; then
+            npm audit --audit-level=high
+          else
+            echo "No package.json found; Dependabot and CodeQL cover this repository."
+          fi
