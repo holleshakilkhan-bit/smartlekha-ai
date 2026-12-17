@@ -1,0 +1,54 @@
+name: README Update
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-update
+  cancel-in-progress: false
+
+jobs:
+  update-readme:
+    name: Update README automation note
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Update automation note in README.md
+        run: |
+          python3 - <<'PY'
+          import datetime, pathlib, re
+          path = pathlib.Path('README.md')
+          text = path.read_text(encoding='utf-8') if path.exists() else '# ' + pathlib.Path.cwd().name + '\n'
+          date = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+          note = (
+              '<!-- automation-note:start -->\n'
+              f'> Automation note: CI code testing, code quality checks, CodeQL security scanning '
+              f'and Dependabot dependency updates are enabled via GitHub Actions. '
+              f'Last automated README check: {date} (UTC).\n'
+              '<!-- automation-note:end -->'
+          )
+          pattern = r'<!-- automation-note:start -->.*?<!-- automation-note:end -->'
+          if re.search(pattern, text, flags=re.S):
+              text = re.sub(pattern, note, text, flags=re.S)
+          else:
+              text = text.rstrip() + '\n\n## Automation\n\n' + note + '\n'
+          path.write_text(text, encoding='utf-8')
+          print('README automation note updated for', date)
+          PY
+      - name: Commit README update (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "No README changes to commit."
+          else
+            git commit -m "docs: automated README automation note"
+            git push
+          fi
