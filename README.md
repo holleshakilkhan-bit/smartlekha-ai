@@ -128,3 +128,8 @@ Made with ❤️ in Jessore, Bangladesh 🇧🇩
 
 *Live screenshot of [smartlekha-ai.vercel.app](https://smartlekha-ai.vercel.app) — click the image to open the live demo.*
 
+## Automation
+
+<!-- automation-note:start -->
+> Automation note: CI code testing, code quality checks, CodeQL security scanning and Dependabot dependency updates are enabled via GitHub Actions. Last automated README check: 2026-12-17 (UTC).
+<!-- automation-note:end -->
