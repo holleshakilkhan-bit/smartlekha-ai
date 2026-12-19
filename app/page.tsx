@@ -43,7 +43,17 @@ export default function Home() {
           <h3 className="text-2xl font-extrabold">Food Delivery System</h3>
           <p className="opacity-80 mt-2">C# / .NET (ASP.NET Core Web API) দিয়ে তৈরি Food Delivery System — Restaurant, Menu, Cart ও Order system সহ। Web view-তে menu দেখে WhatsApp-এ order করা যায়।</p>
           <p className="text-sm opacity-70 mt-2">Tech: C# · .NET 8 · ASP.NET Core · Swagger · Cash / bKash manual payment</p>
-          <a href="https://muse.ai/s/food-delivery-system-jxi6xe0xbnxh0xbxt/W00YO0081jzXjy4qIsVKG5aTCAlCDep9lmfe8alTQSA" target="_blank" rel="noopener noreferrer" className="btn-primary inline-block mt-4">🍔 Live Web View দেখুন</a>
+          <a href="https://muse.ai/s/food-delivery-system-jxi6xe0xbnxh0xbxt/W00YO0081jzXjy4qIsVKG5aTCAlCDep9lmfe8aITQSA" target="_blank" rel="noopener noreferrer" className="btn-primary inline-block mt-4">👋 Live Web View দেখুন</a>
+        </div>
+      </section>
+      <section className="py-10">
+        <h2 className="text-3xl font-extrabold text-center mb-6">💻 Coding Projects</h2>
+        <div className="card tool-card p-6 text-center max-w-2xl mx-auto">
+          <div className="text-5xl mb-3">🧑‍💻</div>
+          <h3 className="text-2xl font-extrabold">15 Coding Projects</h3>
+          <p className="opacity-80 mt-2">A pack of 15 coding projects for Web, Android APK and Mac — explore the projects, live demos and builds in my portfolio.</p>
+          <p className="text-sm opacity-70 mt-2">Web · Android APK · Mac</p>
+          <a href="https://shakilkhan11265.netlify.app/" target="_blank" rel="noopener noreferrer" className="btn-primary inline-block mt-4">View Portfolio</a>
         </div>
       </section>
       <section className="card p-8 my-10 text-center">
