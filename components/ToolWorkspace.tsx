@@ -22,7 +22,7 @@ export default function ToolWorkspace() {
     } catch {}
   }, []);
   function pick(key: ToolKey) {
-    setTool(key);
+    setTool(key); document.getElementById('generator-input')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => document.getElementById('generator-input')?.focus({ preventScroll: true }), 450);
     const r = [key, ...recent.filter(x => x !== key)].slice(0, 5);
     setRecent(r); localStorage.setItem('sl-recent', JSON.stringify(r));
   }
@@ -98,7 +98,7 @@ export default function ToolWorkspace() {
         </div>
         {credits !== null && <div className="credit-bar mb-3"><div style={{ width: `${Math.min(100, credits * 10)}%` }} /></div>}
         <textarea className="input min-h-32" value={input} onChange={e => setInput(e.target.value)}
-          placeholder="এখানে লিখুন… যেমন: ঈদের পাঞ্জাবির জন্য ফেসবুক ক্যাপশন, দাম ১,৪৯০ টাকা" maxLength={4000} />
+          id="generator-input" placeholder={tool === 'cv-maker' ? 'এখানে লিখুন… যেমন: আপনার নাম, শিক্ষা, অভিজ্ঞতা ও দক্ষতা দিন — সিভি তৈরি হবে' : tool === 'facebook-caption' ? 'এখানে লিখুন… যেমন: ঈদের পাঞ্জাবির জন্য ফেসবুক ক্যাপশন, দাম ১,৪৯০ টাকা' : 'এখানে লিখুন… ' + (TOOLS.find(t => t.key === tool)?.bn ?? '') + ' এর জন্য আপনার তথ্য দিন'} maxLength={4000} />
         <button className="btn-primary mt-3 w-full sm:w-auto" disabled={loading || !input.trim()} onClick={generate}>
           {loading ? 'তৈরি হচ্ছে…' : '✨ Generate তৈরি করুন'}
         </button>
