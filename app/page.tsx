@@ -36,34 +36,60 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="py-10">
-        <h2 className="text-3xl font-extrabold text-center mb-6">🚀 New Project</h2>
-        <div className="card tool-card p-6 text-center max-w-2xl mx-auto">
-          <div className="text-5xl mb-3">🍔</div>
-          <h3 className="text-2xl font-extrabold">Food Delivery System</h3>
-          <p className="opacity-80 mt-2">C# / .NET (ASP.NET Core Web API) দিয়ে তৈরি Food Delivery System — Restaurant, Menu, Cart ও Order system সহ। Web view-তে menu দেখে WhatsApp-এ order করা যায়।</p>
-          <p className="text-sm opacity-70 mt-2">Tech: C# · .NET 8 · ASP.NET Core · Swagger · Cash / bKash manual payment</p>
-          <a href="https://muse.ai/s/food-delivery-system-jxi6xe0xbnxh0xbxt/W00YO0081jzXjy4qIsVKG5aTCAlCDep9lmfe8aITQSA" target="_blank" rel="noopener noreferrer" className="btn-primary inline-block mt-4">🍔 Live Web View দেখুন</a>
+      <section className="py-14">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase bg-emerald-500/10 text-emerald-600 border border-emerald-500/30">Portfolio</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mt-4">🚀 Featured <span className="gradient-text">Projects</span></h2>
+          <p className="opacity-70 mt-3">Production-ready builds by Shakil Khan — from a full-stack food delivery backend to a multi-platform pack of 15 coding projects.</p>
         </div>
-      </section>
-      <section className="py-10">
-        <h2 className="text-3xl font-extrabold text-center mb-6">💻 Coding Projects</h2>
-        <div className="card tool-card p-6 text-center max-w-2xl mx-auto">
-          <div className="text-5xl mb-3">🧑‍💻</div>
-          <h3 className="text-2xl font-extrabold">15 Coding Projects</h3>
-          <p className="opacity-80 mt-2">A pack of 15 coding projects for Web, Android APK and Mac — explore the projects, live demos and builds in my portfolio.</p>
-          <p className="text-sm opacity-70 mt-2">Web · Android APK · Mac</p>
-          <a href="https://shakilkhan11265.netlify.app/" target="_blank" rel="noopener noreferrer" className="btn-primary inline-block mt-4">View Portfolio</a>
+        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto items-stretch">
+          <article className="card tool-card group relative overflow-hidden p-8 text-left shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl flex flex-col">
+            <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500" />
+            <div className="flex items-start justify-between gap-4">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-3xl shadow-lg transition-transform duration-300 group-hover:scale-110">🍔</div>
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/30">● Live Project</span>
+            </div>
+            <h3 className="text-2xl font-extrabold mt-5">Food Delivery System</h3>
+            <p className="opacity-80 mt-2 leading-relaxed flex-1">C# / .NET (ASP.NET Core Web API) দিয়ে তৈরি Food Delivery System — Restaurant, Menu, Cart ও Order system সহ। Web view-তে মেনু দেখে WhatsApp-এ order করা যায়।</p>
+            <div className="flex flex-wrap gap-2 mt-5">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">C#</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">.NET 8</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">ASP.NET Core</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">Swagger</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">Cash / bKash</span>
+            </div>
+            <a href="https://muse.ai/s/food-delivery-system-jxi6xe0xbnxh0xbxt/W00YO0081jzXjy4qIsVKG5aTCAlCDep9lmf7dH3r0" target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center justify-center gap-2 mt-7 self-start">View Live Project <span aria-hidden="true">↗</span></a>
+          </article>
+          <article className="card tool-card group relative overflow-hidden p-8 text-left shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl flex flex-col">
+            <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-violet-500 via-fuchsia-500 to-sky-500" />
+            <div className="flex items-start justify-between gap-4">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-3xl shadow-lg transition-transform duration-300 group-hover:scale-110">🧑‍💻</div>
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-violet-500/10 text-violet-600 border border-violet-500/30">15 Projects</span>
+            </div>
+            <h3 className="text-2xl font-extrabold mt-5">15 Coding Projects</h3>
+            <p className="opacity-80 mt-2 leading-relaxed">A pack of 15 coding projects for Web, Android APK and Mac — explore live demos and builds in my portfolio.</p>
+            <div className="grid grid-cols-3 gap-3 mt-5 text-center">
+              <div className="rounded-2xl bg-violet-500/10 border border-violet-500/20 py-3"><div className="text-xl font-extrabold gradient-text">15</div><div className="text-xs opacity-70">Projects</div></div>
+              <div className="rounded-2xl bg-violet-500/10 border border-violet-500/20 py-3"><div className="text-xl font-extrabold gradient-text">3</div><div className="text-xs opacity-70">Platforms</div></div>
+              <div className="rounded-2xl bg-violet-500/10 border border-violet-500/20 py-3"><div className="text-xl font-extrabold gradient-text">Live</div><div className="text-xs opacity-70">Demo</div></div>
+            </div>
+            <div className="flex flex-wrap gap-2 mt-5 flex-1 content-start">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-700 border border-violet-500/20">🌐 Web</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-700 border border-violet-500/20">📱 Android APK</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-700 border border-violet-500/20">💻 Mac</span>
+            </div>
+            <a href="https://muse.ai/s/15-coding-projects-xjc6xe1axaxuxfsv/7LQGKbIqLygd8bdC37xl1kZgtlrT01_5T-v9FWBcb8o" target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center justify-center gap-2 mt-7 self-start">Explore 15 Projects <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
       </section>
       <section className="card p-8 my-10 text-center">
-        <img src="/founder.jpg" alt="Shakil Khan, Founder" className="w-36 h-36 rounded-full object-cover mx-auto ring-4 ring-amber-300 shadow-2xl" />
+        <img src="/founder.jpg" alt="Shakil Khan, Founder" className="w-36 h-36 rounded-full object-cover mx-auto ring-4 ring-emerald-400 shadow-xl" />
         <h2 className="text-2xl font-extrabold mt-4">👑 Founder — <span className="gradient-text">Shakil Khan</span></h2>
         <p className="opacity-80 max-w-xl mx-auto mt-2">
-          বাংলাদেশের মানুষের জন্য সহজ বাংলায় শক্তিশালী AI টুল পৌঁছে দেওয়াই SmartLekha AI-এর লক্ষ্য।
-          Jessore, Bangladesh থেকে তৈরি — Made in Bangladesh 🇧🇩
+          বাংলাদেশের মানুষের জন্য সহজ বাংলায় শক্তিশালী AI টুল পৌঁছে দেওয়াই SmartLekha AI-এর লক্ষ্য।          <br />Jessore, Bangladesh থেকে তৈরি — Made in Bangladesh 🇧🇩
         </p>
       </section>
+      
     </>
   );
 }
