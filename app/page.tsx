@@ -36,6 +36,16 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <section className="py-10">
+        <h2 className="text-3xl font-extrabold text-center mb-6">🚀 New Project</h2>
+        <div className="card tool-card p-6 text-center max-w-2xl mx-auto">
+          <div className="text-5xl mb-3">🍔</div>
+          <h3 className="text-2xl font-extrabold">Food Delivery System</h3>
+          <p className="opacity-80 mt-2">C# / .NET (ASP.NET Core Web API) দিয়ে তৈরি Food Delivery System — Restaurant, Menu, Cart ও Order system সহ। Web view-তে menu দেখে WhatsApp-এ order করা যায়।</p>
+          <p className="text-sm opacity-70 mt-2">Tech: C# · .NET 8 · ASP.NET Core · Swagger · Cash / bKash manual payment</p>
+          <a href="https://muse.ai/s/food-delivery-system-jxi6xe0xbnxh0xbxt/W00YO0081jzXjy4qIsVKG5aTCAlCDep9lmfe8alTQSA" target="_blank" rel="noopener noreferrer" className="btn-primary inline-block mt-4">🍔 Live Web View দেখুন</a>
+        </div>
+      </section>
       <section className="card p-8 my-10 text-center">
         <img src="/founder.jpg" alt="Shakil Khan, Founder" className="w-36 h-36 rounded-full object-cover mx-auto ring-4 ring-amber-300 shadow-2xl" />
         <h2 className="text-2xl font-extrabold mt-4">👑 Founder — <span className="gradient-text">Shakil Khan</span></h2>
