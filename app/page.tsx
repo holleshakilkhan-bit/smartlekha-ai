@@ -40,9 +40,9 @@ export default function Home() {
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase bg-emerald-500/10 text-emerald-600 border border-emerald-500/30">Portfolio</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold mt-4">🚀 Featured <span className="gradient-text">Projects</span></h2>
-          <p className="opacity-70 mt-3">Production-ready builds by Shakil Khan — from a full-stack food delivery backend to a multi-platform pack of 15 coding projects.</p>
+          <p className="opacity-70 mt-3">Production-ready builds by Shakil Khan — from a full-stack food delivery backend and a WhatsApp school automation system to a multi-platform pack of 15 coding projects.</p>
         </div>
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto items-stretch">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
           <article className="card tool-card group relative overflow-hidden p-8 text-left shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl flex flex-col">
             <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500" />
             <div className="flex items-start justify-between gap-4">
@@ -79,6 +79,23 @@ export default function Home() {
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-700 border border-violet-500/20">💻 Mac</span>
             </div>
             <a href="https://muse.ai/s/15-coding-projects-xjc6xe1axaxuxfsv/7LQGKbIqLygd8bdC37xl1kZgtlrT01_5T-v9FWBcb8o" target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center justify-center gap-2 mt-7 self-start">Explore 15 Projects <span aria-hidden="true">↗</span></a>
+          </article>
+          <article className="card tool-card group relative overflow-hidden p-8 text-left shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl flex flex-col">
+            <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-green-400 via-emerald-500 to-teal-600" />
+            <div className="flex items-start justify-between gap-4">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-3xl shadow-lg shadow-green-500/30 transition-transform duration-300 group-hover:scale-110">🏫</div>
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-green-500/10 text-green-600 border border-green-500/30">● Live Demo</span>
+            </div>
+            <h3 className="text-2xl font-extrabold mt-5">School Automation System</h3>
+            <p className="opacity-80 mt-2 leading-relaxed flex-1">WhatsApp School Automation for Jashore Zilla School — notices, exam results, attendance alerts and fee reminders delivered directly to guardians on WhatsApp.</p>
+            <div className="flex flex-wrap gap-2 mt-5">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/10 text-green-700 border border-green-500/20">WhatsApp</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/10 text-green-700 border border-green-500/20">Jashore Zilla School</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/10 text-green-700 border border-green-500/20">Notices</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/10 text-green-700 border border-green-500/20">Results</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/10 text-green-700 border border-green-500/20">Attendance</span>
+            </div>
+            <a href="https://muse.ai/s/school-automation-system-xqxn6xe2xbxf1xvxnxi/KC-0NwoZASeqhKZkXGmsWq-7w61ef80kU-HYOnL5BJE" target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center justify-center gap-2 mt-7 self-start">Open Live Web View <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </section>
