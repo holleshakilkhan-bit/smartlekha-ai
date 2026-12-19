@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { TOOLS, CATEGORIES, type ToolKey } from '@/lib/tools';
+import { TOOLS, CATEGORIES, type ToolKey } from '@/lib/tools'; import { createClient } from '@/lib/supabase/client'; const GUEST_DAILY_LIMIT = 3; function guestRemainingLocal() { try { const day = new Date().toISOString().slice(0, 10); const saved = JSON.parse(localStorage.getItem('sl-guest') ?? 'null'); return saved?.day === day ? Math.max(0, GUEST_DAILY_LIMIT - (saved.used ?? 0)) : GUEST_DAILY_LIMIT; } catch { return GUEST_DAILY_LIMIT; } }
 
 export default function ToolWorkspace() {
   const [tool, setTool] = useState<ToolKey>('facebook-caption');
@@ -9,7 +9,7 @@ export default function ToolWorkspace() {
   const [output, setOutput] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [credits, setCredits] = useState<number | null>(null);
+  const [credits, setCredits] = useState<number | null>(null); const [isGuest, setIsGuest] = useState<boolean | null>(null);
   const [query, setQuery] = useState('');
   const [cat, setCat] = useState<string>('All');
   const [favs, setFavs] = useState<string[]>([]);
@@ -18,7 +18,7 @@ export default function ToolWorkspace() {
   useEffect(() => {
     try {
       setFavs(JSON.parse(localStorage.getItem('sl-favs') ?? '[]'));
-      setRecent(JSON.parse(localStorage.getItem('sl-recent') ?? '[]'));
+      setRecent(JSON.parse(localStorage.getItem('sl-recent') ?? '[]')); (async () => { try { const sb = createClient(); const user = sb ? (await sb.auth.getUser()).data.user : null; setIsGuest(!user); if (!user) setCredits(guestRemainingLocal()); } catch { setIsGuest(true); setCredits(guestRemainingLocal()); } })();
     } catch {}
   }, []);
   function pick(key: ToolKey) {
@@ -42,7 +42,7 @@ export default function ToolWorkspace() {
         body: JSON.stringify({ tool, input, lang }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Generation failed');
+      if (typeof data.remaining === 'number') { setCredits(data.remaining); if (data.guest) { setIsGuest(true); try { localStorage.setItem('sl-guest', JSON.stringify({ day: new Date().toISOString().slice(0, 10), used: GUEST_DAILY_LIMIT - data.remaining })); } catch {} } else setIsGuest(false); } if (!res.ok) throw new Error(data.error ?? 'Generation failed');
       setOutput(data.output);
       if (typeof data.remaining === 'number') setCredits(data.remaining);
     } catch (e) { setError(e instanceof Error ? e.message : 'Something went wrong'); }
@@ -94,11 +94,11 @@ export default function ToolWorkspace() {
               {l === 'bn' ? 'বাংলা' : 'English'}
             </button>
           ))}
-          {credits !== null && <span className="ml-auto text-sm">Credits left: <b>{credits}</b></span>}
+          {credits !== null && <span className="ml-auto text-sm">{isGuest ? 'Guest credits left today' : 'Credits left'}: <b>{credits}</b>{isGuest && <> · <a href="/login" className="underline">Log in for more</a></>}</span>}
         </div>
         {credits !== null && <div className="credit-bar mb-3"><div style={{ width: `${Math.min(100, credits * 10)}%` }} /></div>}
         <textarea className="input min-h-32" value={input} onChange={e => setInput(e.target.value)}
-          id="generator-input" placeholder={tool === 'cv-maker' ? 'এখানে লিখুন… যেমন: আপনার নাম, শিক্ষা, অভিজ্ঞতা ও দক্ষতা দিন — সিভি তৈরি হবে' : tool === 'facebook-caption' ? 'এখানে লিখুন… যেমন: ঈদের পাঞ্জাবির জন্য ফেসবুক ক্যাপশন, দাম ১,৪৯০ টাকা' : 'এখানে লিখুন… ' + (TOOLS.find(t => t.key === tool)?.bn ?? '') + ' এর জন্য আপনার তথ্য দিন'} maxLength={4000} />
+          id="generator-input" placeholder={tool === 'cv-maker' ? 'এখানে লিখুন… যেমন: আপনার নাম, শিক্ষা, অভিজ্ঞতা ও দক্ষতা দিন — সিভি তৈরি হবে' : tool === 'facebook-caption' ? 'এখানে লিখুন… যেমন: ঈদের পাঞ্জাবির জন্য ফেসবুক ক্যাপশন, দাম ১,৪৯০ টাকা' : 'এখানে লিখুন… ' + (TOOLS.find(t => t.key === tool)?.bn ?? '') + ' এর জন্য আপনার তথ্য দিন'} maxLength={isGuest ? 1000 : 4000} />
         <button className="btn-primary mt-3 w-full sm:w-auto" disabled={loading || !input.trim()} onClick={generate}>
           {loading ? 'তৈরি হচ্ছে…' : '✨ Generate তৈরি করুন'}
         </button>
